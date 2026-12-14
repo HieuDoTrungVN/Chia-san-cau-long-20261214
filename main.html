@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Badminton Pro - Chia Sân Cầu Lông</title>
+    
+    <!-- PWA & Mobile App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Chia Sân">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Embedded SVG Badminton Racket Icon & Web App Manifest via Data URI -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='52' fill='%2310b981' fill-opacity='0.15'/%3E%3Cg transform='rotate(-45 64 64)'%3E%3Cellipse cx='64' cy='42' rx='24' ry='30' fill='none' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M50 32h28M46 42h36M50 52h28M56 18v48M64 14v56M72 18v48' stroke='%2334d399' stroke-width='2' opacity='0.8'/%3E%3Cpath d='M56 70l8 12 8-12' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='60' y='80' width='8' height='34' rx='4' fill='%23f8fafc'/%3E%3Crect x='59' y='104' width='10' height='10' rx='2' fill='%23f59e0b'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Cg transform='rotate(-45 64 64)'%3E%3Cellipse cx='64' cy='42' rx='24' ry='30' fill='none' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M50 32h28M46 42h36M50 52h28M56 18v48M64 14v56M72 18v48' stroke='%2334d399' stroke-width='2'/%3E%3Cpath d='M56 70l8 12 8-12' fill='none' stroke='%23f59e0b' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='60' y='80' width='8' height='34' rx='4' fill='%23f8fafc'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Badminton%20Matchmaker%20Pro%22%2C%22short_name%22%3A%22Chia%20S%C3%A2n%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520128%2520128'%253E%253Crect%2520width%3D'128'%2520height%3D'128'%2520rx%3D'28'%2520fill%3D'%25230f172a'%2F%253E%253Cg%2520transform%3D'rotate(-45%252064%252064)'%253E%253Cellipse%2520cx%3D'64'%2520cy%3D'42'%2520rx%3D'24'%2520ry%3D'30'%2520fill%3D'none'%2520stroke%3D'%252310b981'%2520stroke-width%3D'6'%2F%253E%253Crect%2520x%3D'60'%2520y%3D'80'%2520width%3D'8'%2520height%3D'34'%2520rx%3D'4'%2520fill%3D'%2523f8fafc'%2F%253E%253C%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        
+        .badminton-court {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            box-shadow: inset 0 0 16px rgba(0,0,0,0.45);
+        }
+
+        .court-net {
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255,255,255,0.95),
+                rgba(255,255,255,0.95) 4px,
+                transparent 4px,
+                transparent 8px
+            );
+            height: 3px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+        }
+
+        .safe-top {
+            padding-top: max(0.65rem, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-900 flex flex-col antialiased select-none pb-24">
+
+    <!-- Sticky Mobile App Top Header -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40 border-b border-slate-800 safe-top pb-2.5 px-3.5">
+        <div class="max-w-3xl mx-auto flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-emerald-500 text-slate-950 rounded-xl shadow flex items-center justify-center shrink-0">
+                    <i data-lucide="trophy" class="w-5 h-5 stroke-[2.5]"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-black tracking-tight leading-none flex items-center gap-1.5 text-white">
+                        CHIA SÂN PRO
+                        <span class="text-[9px] font-extrabold bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/30">APP</span>
+                    </h1>
+                    <p id="header-subtitle" class="text-[11px] text-slate-400 font-semibold mt-0.5">4 sân • 16 thành viên</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-1.5">
+                <button onclick="app.openInstallGuide()" title="Cài đặt ra màn hình chính" class="px-2.5 py-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-400 rounded-xl transition border border-slate-700 flex items-center gap-1 text-xs font-extrabold">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Cài App</span>
+                </button>
+                <button onclick="app.confirmResetAllData()" title="Đặt lại từ đầu" class="px-2.5 py-2 bg-slate-800 hover:bg-rose-600 active:scale-95 text-slate-300 hover:text-white rounded-xl transition border border-slate-700 flex items-center gap-1 text-xs font-extrabold">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Đặt lại</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Mobile Viewport Container -->
+    <main class="max-w-3xl mx-auto w-full px-3 pt-3 flex-1">
+
+        <!-- ==================== TAB 1: SÂN ĐẤU ==================== -->
+        <section id="tab-courts" class="space-y-3">
+            
+            <!-- Primary One-Handed Action Bar -->
+            <div class="sticky top-[56px] z-30 bg-slate-100/95 backdrop-blur-xs pt-0.5 pb-2 space-y-2">
+                <button id="btn-auto-match" onclick="app.autoMatchmaking()" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 active:scale-[0.98] text-slate-950 font-black py-3.5 px-4 rounded-2xl shadow-lg shadow-orange-500/20 transition-all flex items-center justify-center gap-2 text-base tracking-wide border border-amber-400/50">
+                    <i data-lucide="sparkles" class="w-5 h-5 fill-current"></i>
+                    <span>XẾP SÂN TỰ ĐỘNG</span>
+                </button>
+
+                <!-- Quick Court Count & Status Controls -->
+                <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-2xs">
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-700">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-600"></i>
+                        <span id="courts-summary-label">Đang mở 4 sân</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="app.removeLastCourt()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-rose-50 active:scale-95 text-slate-700 hover:text-rose-600 font-extrabold rounded-lg text-xs transition flex items-center gap-1 border border-slate-200">
+                            <i data-lucide="minus" class="w-3.5 h-3.5"></i> Bớt sân
+                        </button>
+                        <button onclick="app.addCourt()" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 font-extrabold rounded-lg text-xs transition flex items-center gap-1 border border-emerald-200">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm sân
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courts Vertical / Responsive Grid -->
+            <div id="courts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-4">
+                <!-- Dynamic Court Cards -->
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 2: HÀNG CHỜ ==================== -->
+        <section id="tab-waiting" class="hidden space-y-3.5 pb-4">
+            
+            <!-- Waiting Outside Card -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="p-1.5 bg-amber-100 text-amber-600 rounded-lg">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-black text-slate-900">Đang Chờ Ở Ngoài</h2>
+                            <p class="text-[11px] font-semibold text-slate-500">Ưu tiên lên sân ở lượt tiếp theo</p>
+                        </div>
+                    </div>
+                    <span id="waiting-count-badge" class="bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full">0 người</span>
+                </div>
+
+                <div id="waiting-list-container" class="space-y-2">
+                    <!-- Dynamic Waiting Players -->
+                </div>
+            </div>
+
+            <!-- Resting Players Card -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="p-1.5 bg-slate-200 text-slate-700 rounded-lg">
+                            <i data-lucide="coffee" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-black text-slate-900">Đang Tạm Nghỉ</h2>
+                            <p class="text-[11px] font-semibold text-slate-500">Bấm "Vào lại" để tiếp tục chia sân</p>
+                        </div>
+                    </div>
+                    <span id="resting-count-badge" class="bg-slate-200 text-slate-800 font-black text-xs px-2.5 py-1 rounded-full">0 người</span>
+                </div>
+
+                <div id="resting-list-container" class="space-y-2">
+                    <!-- Dynamic Resting Players -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 3: THÀNH VIÊN ==================== -->
+        <section id="tab-members" class="hidden space-y-3.5 pb-4">
+            
+            <!-- Add Member Form -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200">
+                <div class="flex justify-between items-center mb-2.5">
+                    <h2 class="text-xs font-black uppercase text-slate-800 flex items-center gap-1.5 tracking-wider">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600"></i>
+                        Thêm Thành Viên Mới
+                    </h2>
+                    <button type="button" onclick="app.toggleBulkMode()" id="btn-toggle-bulk" class="text-xs font-extrabold text-indigo-600 active:scale-95 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 transition">
+                        + Thêm nhiều
+                    </button>
+                </div>
+
+                <!-- Single Add -->
+                <form id="add-player-form" onsubmit="app.handleAddPlayer(event)" class="space-y-2.5">
+                    <input type="text" id="player-name" required placeholder="Nhập tên thành viên..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white outline-none transition font-bold text-slate-900 text-sm">
+                    <div class="flex gap-2">
+                        <select id="player-level" class="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white outline-none transition font-bold text-slate-800 text-xs">
+                            <option value="C">Trình độ C - Mới chơi (1đ)</option>
+                            <option value="B2" selected>Trình độ B2 - TB Yếu (2đ)</option>
+                            <option value="B1">Trình độ B1 - TB Khá (3đ)</option>
+                            <option value="A">Trình độ A - Khá / Tốt (4đ)</option>
+                        </select>
+                        <button type="submit" class="bg-slate-900 hover:bg-emerald-600 active:scale-95 text-white font-extrabold px-5 py-2.5 rounded-xl transition shadow-xs shrink-0 text-xs flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Thêm
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Bulk Add -->
+                <form id="bulk-player-form" onsubmit="app.handleBulkAddPlayers(event)" class="space-y-2.5 hidden">
+                    <textarea id="bulk-player-names" rows="3" required placeholder="Mỗi dòng 1 tên (VD:&#10;Minh Tuấn - A&#10;Lan Anh&#10;Hoàng Nam - B1)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white outline-none transition font-bold text-slate-900 text-xs"></textarea>
+                    <div class="flex gap-2">
+                        <select id="bulk-default-level" class="flex-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white outline-none transition font-bold text-slate-800 text-xs">
+                            <option value="C">Mặc định: C (1đ)</option>
+                            <option value="B2" selected>Mặc định: B2 (2đ)</option>
+                            <option value="B1">Mặc định: B1 (3đ)</option>
+                            <option value="A">Mặc định: A (4đ)</option>
+                        </select>
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold px-4 py-2.5 rounded-xl transition shadow-xs shrink-0 text-xs flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-4 h-4"></i> Lưu DS
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Members List & Compact Stats -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-xs font-black uppercase text-slate-800 flex items-center gap-1.5 tracking-wider">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+                        Danh Sách & Thống Kê
+                    </h2>
+                    <span id="total-players-badge" class="text-xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-extrabold">Tổng: 0</span>
+                </div>
+
+                <div id="members-mobile-list" class="space-y-2">
+                    <!-- Dynamic Member Cards with Quick Actions & Stats -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile App Style) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 safe-bottom shadow-2xl">
+        <div class="max-w-3xl mx-auto grid grid-cols-3 h-16">
+            <button onclick="app.switchTab('courts')" id="nav-btn-courts" class="flex flex-col items-center justify-center gap-1 text-emerald-400 font-black transition relative">
+                <span class="active-indicator absolute top-0 w-10 h-1 bg-emerald-400 rounded-b-full"></span>
+                <i data-lucide="swords" class="w-5 h-5"></i>
+                <span class="text-[11px] tracking-wide">Sân đấu</span>
+            </button>
+
+            <button onclick="app.switchTab('waiting')" id="nav-btn-waiting" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-bold transition relative">
+                <span class="active-indicator hidden absolute top-0 w-10 h-1 bg-emerald-400 rounded-b-full"></span>
+                <div class="relative">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                    <span id="nav-waiting-badge" class="hidden absolute -top-1.5 -right-2.5 bg-amber-500 text-slate-950 text-[9px] font-black px-1.5 rounded-full leading-tight">0</span>
+                </div>
+                <span class="text-[11px] tracking-wide">Hàng chờ</span>
+            </button>
+
+            <button onclick="app.switchTab('members')" id="nav-btn-members" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-bold transition relative">
+                <span class="active-indicator hidden absolute top-0 w-10 h-1 bg-emerald-400 rounded-b-full"></span>
+                <div class="relative">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span id="nav-members-badge" class="hidden absolute -top-1.5 -right-3 bg-slate-700 text-slate-200 text-[9px] font-black px-1.5 rounded-full leading-tight">0</span>
+                </div>
+                <span class="text-[11px] tracking-wide">Thành viên</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PWA Add to Home Screen Guide Modal -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/70 backdrop-blur-xs p-3">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-black text-slate-900">Cài Đặt Lên Điện Thoại</h3>
+                </div>
+                <button onclick="app.closeInstallGuide()" class="p-1.5 bg-slate-100 text-slate-500 rounded-full hover:bg-slate-200">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <p class="text-xs font-semibold text-slate-600 leading-relaxed">
+                Thêm ứng dụng vào màn hình chính để mở toàn màn hình như App thật và lưu dữ liệu offline tiện lợi:
+            </p>
+
+            <div class="space-y-2.5 text-xs">
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+                    <div class="font-black text-slate-900 flex items-center gap-1.5">
+                        <span class="bg-slate-900 text-white px-1.5 py-0.5 rounded text-[10px]">iOS / Safari</span>
+                        <span>Trên iPhone & iPad</span>
+                    </div>
+                    <p class="text-slate-600 font-semibold leading-relaxed">
+                        1. Bấm nút <strong>Chia sẻ (Share)</strong> ở thanh dưới cùng Safari.<br>
+                        2. Cuộn xuống chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong> &rarr; Bấm <strong>Thêm</strong>.
+                    </p>
+                </div>
+
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
+                    <div class="font-black text-slate-900 flex items-center gap-1.5">
+                        <span class="bg-emerald-600 text-white px-1.5 py-0.5 rounded text-[10px]">Android / Chrome</span>
+                        <span>Trên điện thoại Android</span>
+                    </div>
+                    <p class="text-slate-600 font-semibold leading-relaxed">
+                        1. Bấm biểu tượng <strong>3 chấm (⋮)</strong> ở góc trên bên phải Chrome.<br>
+                        2. Chọn <strong>"Cài đặt ứng dụng"</strong> hoặc <strong>"Thêm vào màn hình chính"</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="app.closeInstallGuide()" class="w-full py-3 bg-slate-900 text-white font-black rounded-xl text-xs active:scale-95 transition">
+                Đã hiểu
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="p-2.5 bg-rose-100 text-rose-600 rounded-xl">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <h3 id="confirm-title" class="text-base font-black text-slate-900">Xác nhận thao tác</h3>
+            </div>
+            <p id="confirm-message" class="text-xs font-semibold text-slate-600 mb-5 leading-relaxed">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="app.closeConfirmModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-xs transition">Hủy bỏ</button>
+                <button id="confirm-yes-btn" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-xl text-xs shadow-md transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-20 inset-x-4 sm:inset-x-auto sm:right-4 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center justify-center sm:justify-start gap-2.5 border border-slate-700 text-xs">
+        <i id="toast-icon" data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-msg" class="font-bold">Thông báo</span>
+    </div>
+
+    <script>
+        class BadmintonApp {
+            constructor() {
+                this.players = [];
+                this.courts = [
+                    { id: 1, name: "SÂN 1", mode: "doubles", teamA: [], teamB: [] },
+                    { id: 2, name: "SÂN 2", mode: "doubles", teamA: [], teamB: [] },
+                    { id: 3, name: "SÂN 3", mode: "doubles", teamA: [], teamB: [] },
+                    { id: 4, name: "SÂN 4", mode: "doubles", teamA: [], teamB: [] }
+                ];
+                
+                this.pairHistory = {};
+                this.opponentHistory = {};
+                this.courtHistory = {};
+                this.roundCount = 0;
+                this.activeTab = 'courts';
+                this.isBulkMode = false;
+                this.pendingConfirmAction = null;
+                
+                this.levelPoints = { 'C': 1, 'B2': 2, 'B1': 3, 'A': 4 };
+                this.levelBadges = {
+                    'C': 'bg-slate-200 text-slate-800 border-slate-300',
+                    'B2': 'bg-blue-100 text-blue-800 border-blue-300',
+                    'B1': 'bg-indigo-100 text-indigo-800 border-indigo-300',
+                    'A': 'bg-purple-100 text-purple-800 border-purple-300'
+                };
+
+                this.loadLocalStorage();
+                this.init();
+            }
+
+            init() {
+                this.render();
+            }
+
+            switchTab(tabName) {
+                this.activeTab = tabName;
+                const tabs = ['courts', 'waiting', 'members'];
+                tabs.forEach(t => {
+                    const sec = document.getElementById(`tab-${t}`);
+                    const btn = document.getElementById(`nav-btn-${t}`);
+                    const indicator = btn.querySelector('.active-indicator');
+                    if (t === tabName) {
+                        sec.classList.remove('hidden');
+                        btn.classList.remove('text-slate-400', 'font-bold');
+                        btn.classList.add('text-emerald-400', 'font-black');
+                        indicator.classList.remove('hidden');
+                    } else {
+                        sec.classList.add('hidden');
+                        btn.classList.add('text-slate-400', 'font-bold');
+                        btn.classList.remove('text-emerald-400', 'font-black');
+                        indicator.classList.add('hidden');
+                    }
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (window.lucide) lucide.createIcons();
+            }
+
+            openInstallGuide() {
+                const modal = document.getElementById('install-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            closeInstallGuide() {
+                const modal = document.getElementById('install-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            normalizePlayer(p) {
+                return {
+                    id: p.id,
+                    name: p.name,
+                    level: p.level || 'B2',
+                    status: p.status || (p.resting ? 'resting' : 'active'),
+                    matches: typeof p.matches === 'number' ? p.matches : (p.played || 0),
+                    singlesCount: typeof p.singlesCount === 'number' ? p.singlesCount : 0,
+                    waitCount: typeof p.waitCount === 'number' ? p.waitCount : (p.waiting || 0),
+                    lastMatchType: p.lastMatchType || null,
+                    lastTeammates: Array.isArray(p.lastTeammates) ? p.lastTeammates : [],
+                    recentOpponents: Array.isArray(p.recentOpponents) ? p.recentOpponents : [],
+                    lastCourtId: p.lastCourtId || null,
+                    lastSlot: p.lastSlot || null
+                };
+            }
+
+            saveLocalStorage() {
+                const data = {
+                    players: this.players,
+                    courts: this.courts,
+                    pairHistory: this.pairHistory,
+                    opponentHistory: this.opponentHistory,
+                    courtHistory: this.courtHistory,
+                    roundCount: this.roundCount
+                };
+                localStorage.setItem('badminton_app_v6_data', JSON.stringify(data));
+            }
+
+            loadLocalStorage() {
+                const saved = localStorage.getItem('badminton_app_v6_data');
+                if (saved) {
+                    try {
+                        const parsed = JSON.parse(saved);
+                        this.players = (parsed.players || []).map(p => this.normalizePlayer(p));
+                        this.courts = parsed.courts || [];
+                        this.pairHistory = parsed.pairHistory || {};
+                        this.opponentHistory = parsed.opponentHistory || {};
+                        this.courtHistory = parsed.courtHistory || {};
+                        this.roundCount = parsed.roundCount || 0;
+                    } catch (e) {
+                        console.error("Failed to parse saved data", e);
+                        this.seedDefaultPlayers();
+                    }
+                } else {
+                    this.seedDefaultPlayers();
+                }
+            }
+
+            createDefaultPlayer(id, name, level) {
+                return {
+                    id: id,
+                    name: name,
+                    level: level,
+                    status: 'active',
+                    matches: 0,
+                    singlesCount: 0,
+                    waitCount: 0,
+                    lastMatchType: null,
+                    lastTeammates: [],
+                    recentOpponents: [],
+                    lastCourtId: null,
+                    lastSlot: null
+                };
+            }
+
+            seedDefaultPlayers() {
+                this.players = [
+                    this.createDefaultPlayer('1', 'Minh Tuấn', 'A'),
+                    this.createDefaultPlayer('2', 'Hoàng Long', 'A'),
+                    this.createDefaultPlayer('3', 'Quốc Bảo', 'A'),
+                    this.createDefaultPlayer('4', 'Đức Anh', 'A'),
+                    this.createDefaultPlayer('5', 'Thanh Tùng', 'B1'),
+                    this.createDefaultPlayer('6', 'Khánh Linh', 'B1'),
+                    this.createDefaultPlayer('7', 'Hải Đăng', 'B1'),
+                    this.createDefaultPlayer('8', 'Ngọc Hân', 'B1'),
+                    this.createDefaultPlayer('9', 'Thu Trang', 'B2'),
+                    this.createDefaultPlayer('10', 'Văn Hùng', 'B2'),
+                    this.createDefaultPlayer('11', 'Gia Huy', 'B2'),
+                    this.createDefaultPlayer('12', 'Phương Thảo', 'B2'),
+                    this.createDefaultPlayer('13', 'Minh Châu', 'C'),
+                    this.createDefaultPlayer('14', 'Tuấn Kiệt', 'C'),
+                    this.createDefaultPlayer('15', 'Bảo Ngọc', 'C'),
+                    this.createDefaultPlayer('16', 'Tấn Phát', 'C')
+                ];
+            }
+
+            openConfirmModal(title, message, onConfirm) {
+                document.getElementById('confirm-title').innerText = title;
+                document.getElementById('confirm-message').innerText = message;
+                this.pendingConfirmAction = onConfirm;
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                
+                const yesBtn = document.getElementById('confirm-yes-btn');
+                yesBtn.onclick = () => {
+                    if (this.pendingConfirmAction) this.pendingConfirmAction();
+                    this.closeConfirmModal();
+                };
+                if (window.lucide) lucide.createIcons();
+            }
+
+            closeConfirmModal() {
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                this.pendingConfirmAction = null;
+            }
+
+            confirmResetAllData() {
+                this.openConfirmModal(
+                    "Đặt lại từ đầu?",
+                    "Toàn bộ số trận, trận đơn, lượt đợi và vị trí trên sân sẽ được xóa về 0 (giữ nguyên danh sách thành viên).",
+                    () => {
+                        this.players.forEach(p => {
+                            p.matches = 0;
+                            p.singlesCount = 0;
+                            p.waitCount = 0;
+                            p.status = 'active';
+                            p.lastMatchType = null;
+                            p.lastTeammates = [];
+                            p.recentOpponents = [];
+                            p.lastCourtId = null;
+                            p.lastSlot = null;
+                        });
+                        this.courts.forEach(c => {
+                            c.teamA = [];
+                            c.teamB = [];
+                        });
+                        this.pairHistory = {};
+                        this.opponentHistory = {};
+                        this.courtHistory = {};
+                        this.roundCount = 0;
+                        this.saveLocalStorage();
+                        this.render();
+                        this.showToast("Đã đặt lại toàn bộ dữ liệu về 0!");
+                    }
+                );
+            }
+
+            toggleBulkMode() {
+                this.isBulkMode = !this.isBulkMode;
+                const singleForm = document.getElementById('add-player-form');
+                const bulkForm = document.getElementById('bulk-player-form');
+                const toggleBtn = document.getElementById('btn-toggle-bulk');
+
+                if (this.isBulkMode) {
+                    singleForm.classList.add('hidden');
+                    bulkForm.classList.remove('hidden');
+                    toggleBtn.innerText = "← Thêm 1 người";
+                } else {
+                    singleForm.classList.remove('hidden');
+                    bulkForm.classList.add('hidden');
+                    toggleBtn.innerText = "+ Thêm nhiều";
+                }
+            }
+
+            handleAddPlayer(event) {
+                event.preventDefault();
+                const nameInput = document.getElementById('player-name');
+                const levelInput = document.getElementById('player-level');
+
+                const name = nameInput.value.trim();
+                const level = levelInput.value;
+
+                if (!name) return;
+
+                const newId = Date.now().toString() + Math.random().toString(36).substring(2, 5);
+                this.players.push(this.createDefaultPlayer(newId, name, level));
+
+                nameInput.value = '';
+                this.saveLocalStorage();
+                this.render();
+                this.showToast(`Đã thêm "${name}" (${level})`);
+            }
+
+            handleBulkAddPlayers(event) {
+                event.preventDefault();
+                const textarea = document.getElementById('bulk-player-names');
+                const defaultLevel = document.getElementById('bulk-default-level').value;
+                const lines = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+                if (lines.length === 0) return;
+
+                let addedCount = 0;
+                lines.forEach((line, idx) => {
+                    let name = line;
+                    let level = defaultLevel;
+                    const match = line.match(/^(.*?)\s*[-–:]\s*(A|B1|B2|C)$/i);
+                    if (match) {
+                        name = match[1].trim();
+                        level = match[2].toUpperCase();
+                    }
+                    if (name) {
+                        const newId = `${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 5)}`;
+                        this.players.push(this.createDefaultPlayer(newId, name, level));
+                        addedCount++;
+                    }
+                });
+
+                textarea.value = '';
+                this.toggleBulkMode();
+                this.saveLocalStorage();
+                this.render();
+                this.showToast(`Đã thêm nhanh ${addedCount} thành viên!`);
+            }
+
+            updatePlayerLevel(playerId, newLevel) {
+                const player = this.players.find(p => p.id === playerId);
+                if (player && this.levelPoints[newLevel]) {
+                    player.level = newLevel;
+                    this.courts.forEach(court => {
+                        court.teamA.forEach(p => { if (p.id === playerId) p.level = newLevel; });
+                        court.teamB.forEach(p => { if (p.id === playerId) p.level = newLevel; });
+                    });
+                    this.saveLocalStorage();
+                    this.render();
+                    this.showToast(`Đã đổi "${player.name}" sang ${newLevel}`);
+                }
+            }
+
+            toggleResting(playerId) {
+                const player = this.players.find(p => p.id === playerId);
+                if (player) {
+                    player.status = (player.status === 'resting') ? 'active' : 'resting';
+                    
+                    if (player.status === 'resting') {
+                        this.courts.forEach(court => {
+                            court.teamA = court.teamA.filter(p => p.id !== playerId);
+                            court.teamB = court.teamB.filter(p => p.id !== playerId);
+                        });
+                    }
+
+                    this.saveLocalStorage();
+                    this.render();
+                    this.showToast(player.status === 'resting' ? `"${player.name}" tạm nghỉ` : `"${player.name}" sẵn sàng thi đấu`);
+                }
+            }
+
+            deletePlayer(playerId) {
+                const player = this.players.find(p => p.id === playerId);
+                if (!player) return;
+
+                this.openConfirmModal(
+                    "Xóa thành viên?",
+                    `Bạn có chắc chắn muốn xóa "${player.name}" khỏi danh sách?`,
+                    () => {
+                        this.courts.forEach(court => {
+                            court.teamA = court.teamA.filter(p => p.id !== playerId);
+                            court.teamB = court.teamB.filter(p => p.id !== playerId);
+                        });
+
+                        this.players = this.players.filter(p => p.id !== playerId);
+                        this.saveLocalStorage();
+                        this.render();
+                        this.showToast(`Đã xóa "${player.name}"`);
+                    }
+                );
+            }
+
+            addCourt() {
+                const newId = this.courts.length > 0 ? Math.max(...this.courts.map(c => c.id)) + 1 : 1;
+                this.courts.push({
+                    id: newId,
+                    name: `SÂN ${newId}`,
+                    mode: "doubles",
+                    teamA: [],
+                    teamB: []
+                });
+                this.saveLocalStorage();
+                this.render();
+                this.showToast(`Đã thêm Sân ${newId}`);
+            }
+
+            removeLastCourt() {
+                if (this.courts.length <= 1) {
+                    this.showToast("Cần giữ ít nhất 1 sân!", "warning");
+                    return;
+                }
+                const removed = this.courts.pop();
+                this.saveLocalStorage();
+                this.render();
+                this.showToast(`Đã bớt ${removed.name}`);
+            }
+
+            removeCourt(courtId) {
+                if (this.courts.length <= 1) {
+                    this.showToast("Cần giữ ít nhất 1 sân!", "warning");
+                    return;
+                }
+                this.courts = this.courts.filter(c => c.id !== courtId);
+                this.saveLocalStorage();
+                this.render();
+                this.showToast("Đã xóa 1 sân");
+            }
+
+            changeCourtMode(courtId, mode) {
+                const court = this.courts.find(c => c.id === courtId);
+                if (court) {
+                    court.mode = mode;
+                    court.teamA = [];
+                    court.teamB = [];
+                    this.saveLocalStorage();
+                    this.render();
+                    this.showToast(`${court.name}: Chế độ ${mode === 'doubles' ? 'Đôi (4P)' : 'Đơn (2P)'}`);
+                }
+            }
+
+            shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            shuffleSingleCourt(courtId) {
+                const court = this.courts.find(c => c.id === courtId);
+                if (!court) return;
+
+                const currentPlayers = [...court.teamA, ...court.teamB];
+                const required = (court.mode === 'doubles' ? 4 : 2);
+                if (currentPlayers.length < required) {
+                    this.showToast("Sân chưa đủ người để đổi cặp!", "warning");
+                    return;
+                }
+
+                if (court.teamA[0]) court.teamA[0].lastSlot = 'A1';
+                if (court.teamA[1]) court.teamA[1].lastSlot = 'A2';
+                if (court.teamB[0]) court.teamB[0].lastSlot = 'B1';
+                if (court.teamB[1]) court.teamB[1].lastSlot = 'B2';
+
+                this.shuffleArray(currentPlayers);
+                const newMatch = court.mode === 'singles'
+                    ? this.optimizeSinglesMatch(currentPlayers, court.id)
+                    : this.optimizeDoublesMatch(currentPlayers, court.id);
+
+                court.teamA = newMatch.teamA;
+                court.teamB = newMatch.teamB;
+
+                this.saveLocalStorage();
+                this.render();
+                this.showToast(`Đã đổi cặp & vị trí cho ${court.name}!`);
+            }
+
+            isPlayerInCourt(playerId) {
+                for (let court of this.courts) {
+                    if (court.teamA.some(p => p.id === playerId) || court.teamB.some(p => p.id === playerId)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            autoMatchmaking() {
+                const activePlayers = this.players.filter(p => p.status === 'active');
+                if (activePlayers.length === 0) {
+                    this.showToast("Chưa có thành viên nào ở trạng thái sẵn sàng!", "warning");
+                    return;
+                }
+
+                // 1. Complete existing matches on all courts & update player states
+                this.courts.forEach(court => {
+                    const isSingles = court.mode === 'singles';
+                    const slotMap = [
+                        { player: court.teamA[0], slot: 'A1', team: court.teamA, oppTeam: court.teamB },
+                        { player: court.teamA[1], slot: 'A2', team: court.teamA, oppTeam: court.teamB },
+                        { player: court.teamB[0], slot: 'B1', team: court.teamB, oppTeam: court.teamA },
+                        { player: court.teamB[1], slot: 'B2', team: court.teamB, oppTeam: court.teamA }
+                    ];
+
+                    slotMap.forEach(({ player: cp, slot, team, oppTeam }) => {
+                        if (!cp) return;
+                        const p = this.players.find(pl => pl.id === cp.id);
+                        if (p) {
+                            p.matches += 1;
+                            if (isSingles) {
+                                p.singlesCount += 1;
+                                p.lastMatchType = 'singles';
+                            } else {
+                                p.lastMatchType = 'doubles';
+                            }
+                            p.lastTeammates = team.filter(t => t && t.id !== p.id).map(t => t.id);
+                            p.recentOpponents = oppTeam.filter(o => o).map(o => o.id);
+                            p.lastCourtId = court.id;
+                            p.lastSlot = slot;
+                        }
+                    });
+
+                    this.recordMatchHistory(court.teamA, court.teamB, court.id);
+                });
+
+                // Clear all courts back into common pool
+                this.courts.forEach(court => {
+                    court.teamA = [];
+                    court.teamB = [];
+                });
+
+                // 2. Select totalSlots players fairly (lowest matches -> highest waitCount)
+                const singlesCourts = this.courts.filter(c => c.mode === 'singles');
+                const doublesCourts = this.courts.filter(c => c.mode !== 'singles');
+                const singlesSlotsNeeded = singlesCourts.length * 2;
+                const doublesSlotsNeeded = doublesCourts.length * 4;
+                const totalSlots = singlesSlotsNeeded + doublesSlotsNeeded;
+
+                let candidates = this.shuffleArray([...activePlayers]);
+                candidates.sort((a, b) => {
+                    if (a.matches !== b.matches) return a.matches - b.matches;
+                    return b.waitCount - a.waitCount;
+                });
+
+                let selectedForPlay = candidates.slice(0, totalSlots);
+                let unselectedPlayers = candidates.slice(totalSlots);
+
+                // 3. Fair Singles Allocation & Rotation
+                if (singlesSlotsNeeded > 0 && selectedForPlay.length >= 2) {
+                    const singlesScore = (p) => {
+                        return (p.singlesCount * 100) +
+                               (p.lastMatchType === 'singles' ? 40 : 0) +
+                               Math.random() * 5;
+                    };
+
+                    for (let i = 0; i < unselectedPlayers.length; i++) {
+                        const outP = unselectedPlayers[i];
+                        let worstInIdx = -1;
+                        let worstScore = -Infinity;
+                        for (let j = 0; j < selectedForPlay.length; j++) {
+                            const inP = selectedForPlay[j];
+                            if (inP.matches === outP.matches && inP.singlesCount > outP.singlesCount) {
+                                const sc = singlesScore(inP);
+                                if (sc > worstScore) {
+                                    worstScore = sc;
+                                    worstInIdx = j;
+                                }
+                            }
+                        }
+                        if (worstInIdx !== -1) {
+                            const swappedOut = selectedForPlay[worstInIdx];
+                            selectedForPlay[worstInIdx] = outP;
+                            unselectedPlayers[i] = swappedOut;
+                        }
+                    }
+
+                    unselectedPlayers.forEach(p => { p.waitCount += 1; });
+
+                    const actualSinglesCount = Math.min(singlesSlotsNeeded, Math.floor(selectedForPlay.length / 2) * 2);
+                    const sortedForSingles = [...selectedForPlay].sort((a, b) => singlesScore(a) - singlesScore(b));
+                    const singlesPool = sortedForSingles.slice(0, actualSinglesCount);
+                    const singlesIds = new Set(singlesPool.map(p => p.id));
+
+                    var remainingForDoubles = selectedForPlay.filter(p => !singlesIds.has(p.id));
+
+                    singlesPool.sort((a, b) => this.levelPoints[b.level] - this.levelPoints[a.level]);
+                    const unpairedSingles = [...singlesPool];
+
+                    for (let sCourt of singlesCourts) {
+                        if (unpairedSingles.length < 2) break;
+                        const p1 = unpairedSingles.shift();
+
+                        let bestIdx = 0;
+                        let bestPairCost = Infinity;
+                        const searchLimit = Math.min(unpairedSingles.length, 4);
+                        for (let idx = 0; idx < searchLimit; idx++) {
+                            const cand = unpairedSingles[idx];
+                            const levelDiff = Math.abs(this.levelPoints[p1.level] - this.levelPoints[cand.level]);
+                            const consecutiveOpp = (p1.recentOpponents.includes(cand.id) || cand.recentOpponents.includes(p1.id)) ? 1 : 0;
+                            const oppKey = [p1.id, cand.id].sort().join('-');
+                            const histOpp = this.opponentHistory[oppKey] || 0;
+                            const cost = (levelDiff * 20) + (consecutiveOpp * 25) + (histOpp * 6) + Math.random();
+                            if (cost < bestPairCost) {
+                                bestPairCost = cost;
+                                bestIdx = idx;
+                            }
+                        }
+
+                        const p2 = unpairedSingles.splice(bestIdx, 1)[0];
+                        const match = this.optimizeSinglesMatch([p1, p2], sCourt.id);
+                        sCourt.teamA = match.teamA;
+                        sCourt.teamB = match.teamB;
+                    }
+                } else {
+                    unselectedPlayers.forEach(p => { p.waitCount += 1; });
+                    var remainingForDoubles = [...selectedForPlay];
+                }
+
+                // 4. Allocate remaining players to Doubles Courts grouped by similar skill level
+                let skillSortedDoubles = this.shuffleArray([...remainingForDoubles]);
+                const sortDescending = (this.roundCount % 2 === 0);
+                skillSortedDoubles.sort((a, b) => {
+                    const diff = this.levelPoints[b.level] - this.levelPoints[a.level];
+                    return sortDescending ? diff : -diff;
+                });
+                this.roundCount += 1;
+
+                for (let dCourt of doublesCourts) {
+                    if (skillSortedDoubles.length < 4) break;
+                    const group = skillSortedDoubles.splice(0, 4);
+                    const match = this.optimizeDoublesMatch(group, dCourt.id);
+                    dCourt.teamA = match.teamA;
+                    dCourt.teamB = match.teamB;
+                }
+
+                this.saveLocalStorage();
+                this.render();
+                this.showToast("Đã xếp sân mới thành công!");
+            }
+
+            recordMatchHistory(teamA, teamB, courtId) {
+                const addPair = (map, p1, p2) => {
+                    if (!p1 || !p2) return;
+                    const key = [p1.id, p2.id].sort().join('-');
+                    map[key] = (map[key] || 0) + 1;
+                };
+
+                const allInCourt = [...teamA, ...teamB].filter(Boolean);
+                allInCourt.forEach(p => {
+                    if (!this.courtHistory[p.id]) this.courtHistory[p.id] = {};
+                    this.courtHistory[p.id][courtId] = (this.courtHistory[p.id][courtId] || 0) + 1;
+                });
+
+                if (teamA.length === 2) addPair(this.pairHistory, teamA[0], teamA[1]);
+                if (teamB.length === 2) addPair(this.pairHistory, teamB[0], teamB[1]);
+
+                teamA.forEach(pA => {
+                    teamB.forEach(pB => {
+                        addPair(this.opponentHistory, pA, pB);
+                    });
+                });
+            }
+
+            optimizeSinglesMatch(playersPair, courtId) {
+                const [p0, p1] = playersPair;
+                const options = [
+                    { teamA: [p0], teamB: [p1] },
+                    { teamA: [p1], teamB: [p0] }
+                ];
+
+                let bestOpt = options[0];
+                let minPenalty = Infinity;
+
+                options.forEach(opt => {
+                    const a1Player = opt.teamA[0];
+                    const b1Player = opt.teamB[0];
+
+                    const slotA1Penalty = (a1Player.lastSlot === 'A1') ? 8 : 0;
+                    const slotB1Penalty = (b1Player.lastSlot === 'B1') ? 4 : 0;
+                    const sameCourtPenalty = ((a1Player.lastCourtId === courtId ? 1 : 0) + (b1Player.lastCourtId === courtId ? 1 : 0)) * 3;
+
+                    const totalPenalty = slotA1Penalty + slotB1Penalty + sameCourtPenalty + Math.random();
+                    if (totalPenalty < minPenalty) {
+                        minPenalty = totalPenalty;
+                        bestOpt = opt;
+                    }
+                });
+
+                return bestOpt;
+            }
+
+            optimizeDoublesMatch(playersGroup, courtId) {
+                const allPerms24 = [];
+                const permute = (arr, m = []) => {
+                    if (arr.length === 0) {
+                        allPerms24.push(m);
+                    } else {
+                        for (let i = 0; i < arr.length; i++) {
+                            const curr = arr.slice();
+                            const next = curr.splice(i, 1);
+                            permute(curr.slice(), m.concat(next));
+                        }
+                    }
+                };
+                permute(playersGroup);
+
+                let bestCombination = {
+                    teamA: [playersGroup[0], playersGroup[1]],
+                    teamB: [playersGroup[2], playersGroup[3]]
+                };
+                let minPenalty = Infinity;
+
+                allPerms24.forEach(perm => {
+                    const [a1, a2, b1, b2] = perm;
+                    const scoreA = this.levelPoints[a1.level] + this.levelPoints[a2.level];
+                    const scoreB = this.levelPoints[b1.level] + this.levelPoints[b2.level];
+                    const skillDiff = Math.abs(scoreA - scoreB);
+
+                    let consecutiveTeammatePenalty = 0;
+                    if (a1.lastTeammates.includes(a2.id) || a2.lastTeammates.includes(a1.id)) consecutiveTeammatePenalty += 1;
+                    if (b1.lastTeammates.includes(b2.id) || b2.lastTeammates.includes(b1.id)) consecutiveTeammatePenalty += 1;
+
+                    const keyA = [a1.id, a2.id].sort().join('-');
+                    const keyB = [b1.id, b2.id].sort().join('-');
+                    const historicalTeammatePenalty = (this.pairHistory[keyA] || 0) + (this.pairHistory[keyB] || 0);
+
+                    let consecutiveOppPenalty = 0;
+                    let historicalOppPenalty = 0;
+                    [a1, a2].forEach(pA => {
+                        [b1, b2].forEach(pB => {
+                            if (pA.recentOpponents.includes(pB.id)) consecutiveOppPenalty += 1;
+                            const oppKey = [pA.id, pB.id].sort().join('-');
+                            historicalOppPenalty += (this.opponentHistory[oppKey] || 0);
+                        });
+                    });
+
+                    let slotPenalty = 0;
+                    if (a1.lastSlot === 'A1') slotPenalty += 5;
+                    if (a2.lastSlot === 'A2') slotPenalty += 2;
+                    if (b1.lastSlot === 'B1') slotPenalty += 2;
+                    if (b2.lastSlot === 'B2') slotPenalty += 2;
+
+                    let courtPenalty = 0;
+                    [a1, a2, b1, b2].forEach(pl => {
+                        if (pl.lastCourtId === courtId) courtPenalty += 3;
+                        if (this.courtHistory[pl.id] && this.courtHistory[pl.id][courtId]) {
+                            courtPenalty += this.courtHistory[pl.id][courtId];
+                        }
+                    });
+
+                    const totalPenalty =
+                        (skillDiff * 30) +
+                        (consecutiveTeammatePenalty * 35) +
+                        (historicalTeammatePenalty * 7) +
+                        (consecutiveOppPenalty * 6) +
+                        (historicalOppPenalty * 2) +
+                        slotPenalty +
+                        courtPenalty +
+                        (Math.random() * 0.5);
+
+                    if (totalPenalty < minPenalty) {
+                        minPenalty = totalPenalty;
+                        bestCombination = {
+                            teamA: [a1, a2],
+                            teamB: [b1, b2]
+                        };
+                    }
+                });
+
+                return bestCombination;
+            }
+
+            render() {
+                this.renderHeaderAndNavBadges();
+                this.renderCourts();
+                this.renderWaitingAndRestingLists();
+                this.renderMembersList();
+                
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            }
+
+            renderHeaderAndNavBadges() {
+                const waitingPlayers = this.players.filter(p => p.status === 'active' && !this.isPlayerInCourt(p.id));
+                const subtitle = document.getElementById('header-subtitle');
+                const courtsLabel = document.getElementById('courts-summary-label');
+                const navWaitingBadge = document.getElementById('nav-waiting-badge');
+                const navMembersBadge = document.getElementById('nav-members-badge');
+
+                subtitle.innerText = `${this.courts.length} sân • ${this.players.length} thành viên`;
+                courtsLabel.innerText = `Đang mở ${this.courts.length} sân (${waitingPlayers.length} chờ)`;
+
+                if (waitingPlayers.length > 0) {
+                    navWaitingBadge.innerText = waitingPlayers.length;
+                    navWaitingBadge.classList.remove('hidden');
+                } else {
+                    navWaitingBadge.classList.add('hidden');
+                }
+
+                if (this.players.length > 0) {
+                    navMembersBadge.innerText = this.players.length;
+                    navMembersBadge.classList.remove('hidden');
+                } else {
+                    navMembersBadge.classList.add('hidden');
+                }
+            }
+
+            renderCourts() {
+                const container = document.getElementById('courts-grid');
+                container.innerHTML = this.courts.map(court => {
+                    const isDoubles = court.mode === 'doubles';
+
+                    return `
+                        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-md border border-slate-800 flex flex-col">
+                            <!-- Court Control Header -->
+                            <div class="px-3 py-2 bg-slate-900 border-b border-slate-800 flex justify-between items-center gap-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="bg-emerald-500 text-slate-950 px-2.5 py-1 rounded-lg font-black text-xs tracking-wide">
+                                        ${court.name}
+                                    </div>
+                                    <select onchange="app.changeCourtMode(${court.id}, this.value)" class="bg-slate-800 border border-slate-700 text-white font-extrabold text-xs rounded-lg px-2.5 py-1 outline-none">
+                                        <option value="doubles" ${isDoubles ? 'selected' : ''}>Đôi (4P)</option>
+                                        <option value="singles" ${!isDoubles ? 'selected' : ''}>Đơn (2P)</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="app.shuffleSingleCourt(${court.id})" class="px-3 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 active:scale-95 text-slate-950 font-black rounded-xl text-xs transition shadow flex items-center gap-1">
+                                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Đổi Cặp
+                                    </button>
+                                    <button onclick="app.removeCourt(${court.id})" title="Xóa sân" class="p-1.5 text-slate-400 hover:text-rose-400 active:scale-95 bg-slate-800 rounded-xl">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Court Playing Surface -->
+                            <div class="p-2.5 badminton-court m-2 rounded-xl relative flex flex-col justify-between gap-2.5">
+                                
+                                <!-- Team A -->
+                                <div class="grid grid-cols-${isDoubles ? '2' : '1'} gap-2">
+                                    ${this.renderPlayerCard(court.teamA[0], "Trống", "border-amber-400")}
+                                    ${isDoubles ? this.renderPlayerCard(court.teamA[1], "Trống", "border-amber-400") : ''}
+                                </div>
+
+                                <!-- Net Line -->
+                                <div class="relative py-0.5">
+                                    <div class="court-net w-full rounded"></div>
+                                </div>
+
+                                <!-- Team B -->
+                                <div class="grid grid-cols-${isDoubles ? '2' : '1'} gap-2">
+                                    ${this.renderPlayerCard(court.teamB[0], "Trống", "border-sky-400")}
+                                    ${isDoubles ? this.renderPlayerCard(court.teamB[1], "Trống", "border-sky-400") : ''}
+                                </div>
+
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderPlayerCard(player, placeholder, borderColor) {
+                if (!player) {
+                    return `
+                        <div class="bg-slate-950/40 border border-dashed border-white/25 rounded-xl p-3 text-center flex items-center justify-center min-h-[52px]">
+                            <span class="text-xs font-extrabold text-emerald-100/40 uppercase tracking-wider">${placeholder}</span>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="bg-slate-950/95 border-l-4 ${borderColor} border-y border-r border-slate-800 rounded-xl px-3 py-3 flex justify-between items-center shadow-md min-h-[52px]">
+                        <span class="font-black text-base sm:text-lg text-white truncate mr-1.5 tracking-tight leading-none">${player.name}</span>
+                        <span class="px-1.5 py-0.5 rounded border text-[10px] font-black ${this.levelBadges[player.level]} shrink-0">${player.level}</span>
+                    </div>
+                `;
+            }
+
+            renderWaitingAndRestingLists() {
+                const waitingContainer = document.getElementById('waiting-list-container');
+                const waitingBadge = document.getElementById('waiting-count-badge');
+                const restingContainer = document.getElementById('resting-list-container');
+                const restingBadge = document.getElementById('resting-count-badge');
+
+                const waitingPlayers = this.players.filter(p => p.status === 'active' && !this.isPlayerInCourt(p.id));
+                const restingPlayers = this.players.filter(p => p.status === 'resting');
+
+                waitingBadge.innerText = `${waitingPlayers.length} người`;
+                restingBadge.innerText = `${restingPlayers.length} người`;
+
+                if (waitingPlayers.length === 0) {
+                    waitingContainer.innerHTML = `
+                        <div class="text-center py-6 text-slate-400 border border-dashed border-slate-200 rounded-xl">
+                            <i data-lucide="check-circle" class="w-6 h-6 mx-auto mb-1 text-emerald-500 opacity-70"></i>
+                            <p class="text-xs font-bold text-slate-600">Tất cả người sẵn sàng đều đang trong sân</p>
+                        </div>
+                    `;
+                } else {
+                    waitingContainer.innerHTML = waitingPlayers.map(p => `
+                        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex justify-between items-center">
+                            <div class="flex items-center gap-2 truncate">
+                                <span class="font-black text-slate-900 text-sm truncate">${p.name}</span>
+                                <span class="px-1.5 py-0.5 text-[10px] rounded border font-black ${this.levelBadges[p.level]} shrink-0">${p.level}</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-amber-200">
+                                    Đợi ${p.waitCount}
+                                </span>
+                                <button onclick="app.toggleResting('${p.id}')" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 rounded-lg text-xs font-extrabold">
+                                    Nghỉ
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                if (restingPlayers.length === 0) {
+                    restingContainer.innerHTML = `
+                        <div class="text-center py-5 text-slate-400 border border-dashed border-slate-200 rounded-xl">
+                            <p class="text-xs font-bold text-slate-500">Không có ai đang tạm nghỉ</p>
+                        </div>
+                    `;
+                } else {
+                    restingContainer.innerHTML = restingPlayers.map(p => `
+                        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex justify-between items-center">
+                            <div class="flex items-center gap-2 truncate">
+                                <span class="font-bold text-slate-600 text-sm truncate">${p.name}</span>
+                                <span class="px-1.5 py-0.5 text-[10px] rounded border font-black ${this.levelBadges[p.level]} shrink-0">${p.level}</span>
+                            </div>
+                            <button onclick="app.toggleResting('${p.id}')" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 rounded-xl text-xs font-black flex items-center gap-1 shadow-2xs">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i> Vào lại
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            renderMembersList() {
+                const container = document.getElementById('members-mobile-list');
+                const badge = document.getElementById('total-players-badge');
+                
+                badge.innerText = `Tổng: ${this.players.length}`;
+
+                if (this.players.length === 0) {
+                    container.innerHTML = `
+                        <div class="py-6 text-center text-slate-400 text-xs font-semibold border border-dashed border-slate-200 rounded-xl">
+                            Chưa có thành viên nào. Hãy thêm thành viên ở khung phía trên!
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = this.players.map(player => {
+                    const inCourt = this.isPlayerInCourt(player.id);
+                    const isResting = player.status === 'resting';
+                    let statusBadge = '';
+
+                    if (isResting) {
+                        statusBadge = `<span class="bg-slate-200 text-slate-700 text-[10px] px-2 py-0.5 rounded-full font-extrabold">Tạm nghỉ</span>`;
+                    } else if (inCourt) {
+                        statusBadge = `<span class="bg-emerald-500 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">Trong sân</span>`;
+                    } else {
+                        statusBadge = `<span class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] px-2 py-0.5 rounded-full font-extrabold">Đang chờ</span>`;
+                    }
+
+                    return `
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col gap-2">
+                            <div class="flex justify-between items-center gap-2">
+                                <div class="flex items-center gap-2 truncate">
+                                    <span class="font-black text-slate-900 text-sm truncate">${player.name}</span>
+                                    ${statusBadge}
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <select onchange="app.updatePlayerLevel('${player.id}', this.value)" aria-label="Trình độ" class="px-2 py-1 rounded-lg border text-xs font-black cursor-pointer outline-none ${this.levelBadges[player.level]}">
+                                        <option value="C" ${player.level === 'C' ? 'selected' : ''}>C</option>
+                                        <option value="B2" ${player.level === 'B2' ? 'selected' : ''}>B2</option>
+                                        <option value="B1" ${player.level === 'B1' ? 'selected' : ''}>B1</option>
+                                        <option value="A" ${player.level === 'A' ? 'selected' : ''}>A</option>
+                                    </select>
+                                    <button onclick="app.toggleResting('${player.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-extrabold transition active:scale-95 ${isResting ? 'bg-emerald-500 text-slate-950 border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">
+                                        ${isResting ? 'Vào sân' : 'Nghỉ'}
+                                    </button>
+                                    <button onclick="app.deletePlayer('${player.id}')" title="Xóa" class="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 active:scale-95 rounded-lg border border-rose-200 transition">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Compact Stats Row -->
+                            <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-slate-200/80 text-center text-[11px]">
+                                <div class="bg-white py-1 px-2 rounded-lg border border-slate-100 font-bold text-slate-600">
+                                    Tổng trận: <span class="font-black text-slate-900">${player.matches}</span>
+                                </div>
+                                <div class="bg-white py-1 px-2 rounded-lg border border-slate-100 font-bold text-slate-600">
+                                    Trận đơn: <span class="font-black text-indigo-600">${player.singlesCount}</span>
+                                </div>
+                                <div class="bg-white py-1 px-2 rounded-lg border border-slate-100 font-bold text-slate-600">
+                                    Đợi: <span class="font-black text-amber-600">${player.waitCount}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            showToast(message, type = "success") {
+                const toast = document.getElementById('toast');
+                const msg = document.getElementById('toast-msg');
+                const icon = document.getElementById('toast-icon');
+
+                msg.innerText = message;
+                
+                if (type === "warning") {
+                    icon.setAttribute('data-lucide', 'alert-circle');
+                    icon.className = "w-4 h-4 text-amber-400 shrink-0";
+                } else {
+                    icon.setAttribute('data-lucide', 'check-circle-2');
+                    icon.className = "w-4 h-4 text-emerald-400 shrink-0";
+                }
+
+                if (window.lucide) lucide.createIcons();
+
+                toast.classList.remove('translate-y-16', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-16', 'opacity-0');
+                }, 2400);
+            }
+        }
+
+        let app;
+        window.addEventListener('DOMContentLoaded', () => {
+            app = new BadmintonApp();
+        });
+    </script>
+</body>
+</html>
